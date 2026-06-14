@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>流量牢籠：高中生網紅生存體驗 - 大學報專題工具</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #0b0f19;
+            color: #f3f4f6;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111827;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #374151;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4b5563;
+        }
+        .neon-glow-pink {
+            box-shadow: 0 0 15px rgba(236, 72, 153, 0.5);
+        }
+        .neon-glow-blue {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        /* Vibration animation for notifications */
+        @keyframes vibrate {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+        .vibrate-active {
+            animation: vibrate 0.3s linear infinite;
+        }
+        /* Pulse for addicting refresh button */
+        @keyframes customPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.9; }
+        }
+        .pulse-effect {
+            animation: customPulse 2s infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="glass-panel sticky top-0 z-50 px-4 py-3 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-3">
+                <div class="bg-gradient-to-tr from-pink-500 to-yellow-500 p-2 rounded-xl text-white font-bold text-sm tracking-wider">
+                    U-NEWS
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400 bg-clip-text text-transparent">
+                        流量牢籠：高中生網紅的生存焦慮
+                    </h1>
+                    <p class="text-xs text-gray-400">大學報教育專題・互動式反思工具</p>
+                </div>
+            </div>
+            <div class="flex gap-2 text-xs">
+                <button onclick="showInfoModal()" class="px-3 py-1.5 bg-gray-800 hover:bg-gray-700 rounded-lg transition text-gray-300">
+                    <i class="fa-solid fa-circle-info mr-1"></i> 報導背景與導讀
+                </button>
+                <button onclick="resetGame()" class="px-3 py-1.5 bg-red-950/40 hover:bg-red-900/60 border border-red-800/30 text-red-300 rounded-lg transition">
+                    <i class="fa-solid fa-rotate-right mr-1"></i> 重啟體驗
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- COLUMN 1: Character Stats & Time (3 Cols) -->
+        <section class="lg:col-span-3 flex flex-col gap-4">
+            <!-- Day & Objective Panel -->
+            <div class="glass-panel p-5 rounded-2xl border border-gray-800 flex flex-col justify-between h-48 relative overflow-hidden">
+                <div class="absolute -right-8 -top-8 w-24 h-24 bg-pink-500/10 rounded-full blur-2xl"></div>
+                <div>
+                    <span class="text-xs text-pink-400 font-bold uppercase tracking-widest">升學倒數挑戰</span>
+                    <h2 class="text-3xl font-black mt-1" id="stat-days">第 30 天</h2>
+                    <p class="text-xs text-gray-400 mt-1">距離「特殊選才」或「學測申請」面試僅剩餘這段時間。你需要維持高流量來作為你的學習歷程亮點，但同時不能讓學業徹底垮掉、或者身心完全崩潰。</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-gray-800/60 flex justify-between items-center">
+                    <span class="text-xs text-gray-400">當前階段目標：</span>
+                    <span class="text-xs bg-yellow-500/10 text-yellow-400 px-2 py-0.5 rounded border border-yellow-500/20 font-medium">累積 5,000 粉絲</span>
+                </div>
+            </div>
+
+            <!-- Dashboard Stats -->
+            <div class="glass-panel p-5 rounded-2xl border border-gray-800 flex flex-col gap-4 flex-grow">
+                <h3 class="text-sm font-bold text-gray-400 tracking-wider flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-pink-500"></i> 生存三大天平
+                </h3>
+                
+                <!-- Stat 1: Followers / Traffic -->
+                <div class="space-y-1">
+                    <div class="flex justify-between items-end text-xs">
+                        <span class="text-pink-400 font-bold flex items-center gap-1">
+                            <i class="fa-solid fa-heart-pulse"></i> 粉絲量 (流量)
+                        </span>
+                        <span class="font-mono text-base" id="stat-followers">1,240 <span class="text-[10px] text-gray-400">人</span></span>
+                    </div>
+                    <!-- ProgressBar -->
+                    <div class="w-full bg-gray-950 h-3 rounded-full overflow-hidden border border-gray-800">
+                        <div id="bar-followers" class="bg-gradient-to-r from-pink-500 to-purple-500 h-full transition-all duration-500" style="width: 25%"></div>
+                    </div>
+                    <div class="flex justify-between text-[10px] text-gray-500">
+                        <span>瀕臨被遺忘 (0)</span>
+                        <span>特選門檻 (5,000+)</span>
+                    </div>
+                </div>
+
+                <!-- Stat 2: Academics -->
+                <div class="space-y-1">
+                    <div class="flex justify-between items-end text-xs">
+                        <span class="text-blue-400 font-bold flex items-center gap-1">
+                            <i class="fa-solid fa-graduation-cap"></i> 學業成績
+                        </span>
+                        <span class="font-mono text-base" id="stat-grades">75 / 100 <span class="text-[10px] text-gray-400">分</span></span>
+                    </div>
+                    <!-- ProgressBar -->
+                    <div class="w-full bg-gray-950 h-3 rounded-full overflow-hidden border border-gray-800">
+                        <div id="bar-grades" class="bg-gradient-to-r from-blue-500 to-indigo-500 h-full transition-all duration-500" style="width: 75%"></div>
+                    </div>
+                    <div class="flex justify-between text-[10px] text-gray-500">
+                        <span>低於40 被當/沒收手機</span>
+                        <span>高標 (90)</span>
+                    </div>
+                </div>
+
+                <!-- Stat 3: Mental Health / Energy -->
+                <div class="space-y-1">
+                    <div class="flex justify-between items-end text-xs">
+                        <span class="text-green-400 font-bold flex items-center gap-1">
+                            <i class="fa-solid fa-brain"></i> 身心能量
+                        </span>
+                        <span class="font-mono text-base" id="stat-energy">80 / 100 <span class="text-[10px] text-gray-400">%</span></span>
+                    </div>
+                    <!-- ProgressBar -->
+                    <div class="w-full bg-gray-950 h-3 rounded-full overflow-hidden border border-gray-800">
+                        <div id="bar-energy" class="bg-gradient-to-r from-green-500 to-emerald-500 h-full transition-all duration-500" style="width: 80%"></div>
+                    </div>
+                    <div class="flex justify-between text-[10px] text-gray-500">
+                        <span>崩潰/住院 (0)</span>
+                        <span>神清氣爽 (100)</span>
+                    </div>
+                </div>
+
+                <!-- Real Article Concept Note -->
+                <div class="mt-4 p-3 bg-gray-900/60 rounded-xl border border-gray-800 text-[11px] text-gray-400 space-y-1">
+                    <p class="font-semibold text-gray-300">《大學報》視角：</p>
+                    <p class="italic">「在演算法主導的平台上，內容擴散無法由創作者掌控。嘔心瀝血的影片若觀看低，創作者極易陷入自我懷疑與流量綁架。」</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- COLUMN 2: The Core Gameplay & Decision Center (5 Cols) -->
+        <section class="lg:col-span-5 flex flex-col gap-4">
+            
+            <!-- Daily Action Center -->
+            <div class="glass-panel p-5 rounded-2xl border border-gray-800 flex flex-col gap-4">
+                <div class="flex justify-between items-center border-b border-gray-800 pb-3">
+                    <h3 class="font-bold text-base text-gray-200 flex items-center gap-2">
+                        <i class="fa-solid fa-compass text-yellow-400"></i> 今日策略抉擇
+                    </h3>
+                    <span class="text-xs bg-gray-800 px-2.5 py-1 rounded-full text-gray-300" id="hours-left">今日剩餘：16 小時</span>
+                </div>
+
+                <p class="text-xs text-gray-400">
+                    身為一個高中生，你白天必須上課，課餘剩下的時間由你自由分配。你的選擇將決定今晚的內容創作與未來的流量走勢。
+                </p>
+
+                <!-- Actions List -->
+                <div class="grid grid-cols-1 gap-2.5" id="actions-container">
+                    <!-- Action Card 1 -->
+                    <button onclick="executeAction('study')" class="group text-left p-3.5 bg-gray-900/80 hover:bg-gray-800/80 rounded-xl border border-gray-800 hover:border-blue-500/50 transition flex justify-between items-center">
+                        <div class="flex gap-3 items-center">
+                            <div class="bg-blue-950 text-blue-400 p-2.5 rounded-lg group-hover:scale-105 transition duration-200">
+                                <i class="fa-solid fa-book-open text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-gray-200">認真讀書與整理筆記</h4>
+                                <p class="text-[10px] text-gray-400">提升學業成績，降低升學落榜風險。</p>
+                            </div>
+                        </div>
+                        <div class="text-right text-[10px] text-gray-400 font-mono">
+                            <div class="text-blue-400 font-bold">+25% 學業</div>
+                            <div>消耗 4 小時 / -5 能量</div>
+                        </div>
+                    </button>
+
+                    <!-- Action Card 2 -->
+                    <button onclick="executeAction('shoot_trend')" class="group text-left p-3.5 bg-gray-900/80 hover:bg-gray-800/80 rounded-xl border border-gray-800 hover:border-pink-500/50 transition flex justify-between items-center">
+                        <div class="flex gap-3 items-center">
+                            <div class="bg-pink-950 text-pink-400 p-2.5 rounded-lg group-hover:scale-105 transition duration-200">
+                                <i class="fa-solid fa-clapperboard text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-gray-200">跟風拍攝當紅 Reels 挑戰</h4>
+                                <p class="text-[10px] text-gray-400">跳最新流行舞。高機率爆紅，但同儕評論極端。</p>
+                            </div>
+                        </div>
+                        <div class="text-right text-[10px] text-gray-400 font-mono">
+                            <div class="text-pink-400 font-bold">飆升流量 (隨機)</div>
+                            <div>消耗 5 小時 / -15 能量</div>
+                        </div>
+                    </button>
+
+                    <!-- Action Card 3 -->
+                    <button onclick="executeAction('curate_aesthetic')" class="group text-left p-3.5 bg-gray-900/80 hover:bg-gray-800/80 rounded-xl border border-gray-800 hover:border-purple-500/50 transition flex justify-between items-center">
+                        <div class="flex gap-3 items-center">
+                            <div class="bg-purple-950 text-purple-400 p-2.5 rounded-lg group-hover:scale-105 transition duration-200">
+                                <i class="fa-solid fa-palette text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-gray-200">精心排版學習美學圖文</h4>
+                                <p class="text-[10px] text-gray-400">分享漂亮的讀書筆記與書桌。穩定涨粉，耗時長。</p>
+                            </div>
+                        </div>
+                        <div class="text-right text-[10px] text-gray-400 font-mono">
+                            <div class="text-purple-400 font-bold">+100~300 粉絲 / +5 學業</div>
+                            <div>消耗 6 小時 / -10 能量</div>
+                        </div>
+                    </button>
+
+                    <!-- Action Card 4 -->
+                    <button onclick="executeAction('reply_comments')" class="group text-left p-3.5 bg-gray-900/80 hover:bg-gray-800/80 rounded-xl border border-gray-800 hover:border-emerald-500/50 transition flex justify-between items-center">
+                        <div class="flex gap-3 items-center">
+                            <div class="bg-emerald-950 text-emerald-400 p-2.5 rounded-lg group-hover:scale-105 transition duration-200">
+                                <i class="fa-solid fa-comments text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-gray-200">逐條回覆留言與酸民對線</h4>
+                                <p class="text-[10px] text-gray-400">提高互動率使觸及率上升，但也容易被酸民氣死。</p>
+                            </div>
+                        </div>
+                        <div class="text-right text-[10px] text-gray-400 font-mono">
+                            <div class="text-emerald-400 font-bold">觸及+15% / -10~30 能量</div>
+                            <div>消耗 3 小時</div>
+                        </div>
+                    </button>
+
+                    <!-- Action Card 5 -->
+                    <button onclick="executeAction('rest')" class="group text-left p-3.5 bg-gray-900/80 hover:bg-gray-800/80 rounded-xl border border-gray-800 hover:border-green-500/50 transition flex justify-between items-center">
+                        <div class="flex gap-3 items-center">
+                            <div class="bg-green-950 text-green-400 p-2.5 rounded-lg group-hover:scale-105 transition duration-200">
+                                <i class="fa-solid fa-bed text-sm"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-gray-200">報復性睡覺與徹底登出社群</h4>
+                                <p class="text-[10px] text-gray-400">什麼都不管。修復身心靈，但粉絲流失快速。</p>
+                            </div>
+                        </div>
+                        <div class="text-right text-[10px] text-gray-400 font-mono">
+                            <div class="text-green-400 font-bold">+30 能量</div>
+                            <div>消耗 8 小時 / 粉絲流失</div>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Next Day Button -->
+                <button onclick="endDay()" class="w-full mt-2 py-3 bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white font-bold text-sm rounded-xl transition shadow-lg hover:shadow-pink-500/20 active:scale-95 flex items-center justify-center gap-2">
+                    <span>結束今天，進入下一天</span> <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- News & Event Terminal -->
+            <div class="glass-panel p-4 rounded-2xl border border-gray-800 flex-grow flex flex-col">
+                <div class="flex justify-between items-center mb-2.5">
+                    <h4 class="text-xs font-bold text-pink-400 uppercase tracking-widest flex items-center gap-1.5">
+                        <span class="w-2 h-2 bg-pink-500 rounded-full animate-ping"></span> 平台最新日誌 & 演算法通知
+                    </h4>
+                    <span class="text-[10px] text-gray-500">Real-time Log</span>
+                </div>
+                <div id="event-log" class="text-xs space-y-2 max-h-56 overflow-y-auto pr-1 flex-grow font-mono bg-gray-950 p-3 rounded-xl border border-gray-900">
+                    <div class="text-gray-400">[系統資訊] 遊戲開始。目前你的 Reels 觸及正常。你必須平衡學業、心理健康與流量。</div>
+                    <div class="text-yellow-400">[演算法警報] IG演算法突然變更：未開啟「連續短影片 Reels」推播的內容將被大幅降低流量。</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COLUMN 3: The Addictive Simulated Phone Interface (4 Cols) -->
+        <section class="lg:col-span-4 flex flex-col gap-4">
+            
+            <!-- Smartphone Shell Container -->
+            <div class="relative mx-auto w-full max-w-[340px] bg-black rounded-[40px] p-3 border-[6px] border-gray-800 shadow-2xl flex flex-col aspect-[9/18.5]">
+                
+                <!-- Speaker / Camera Notch -->
+                <div class="absolute top-4 left-1/2 -translate-x-1/2 w-32 h-4 bg-gray-800 rounded-full z-20 flex justify-center items-center gap-2">
+                    <span class="w-2.5 h-2.5 bg-black rounded-full"></span>
+                    <span class="w-8 h-1 bg-black rounded-full"></span>
+                </div>
+
+                <!-- Simulated Screen Content -->
+                <div class="w-full h-full bg-gray-950 rounded-[30px] overflow-hidden p-3 flex flex-col justify-between relative text-gray-100 select-none">
+                    
+                    <!-- Phone Status bar -->
+                    <div class="flex justify-between items-center text-[10px] px-2 pt-1 pb-2 font-mono text-gray-400">
+                        <span>12:00</span>
+                        <div class="flex gap-1.5 items-center">
+                            <i class="fa-solid fa-wifi"></i>
+                            <i class="fa-solid fa-battery-three-quarters"></i>
+                            <span class="text-pink-500 font-bold" id="phone-day-tag">Day 30</span>
+                        </div>
+                    </div>
+
+                    <!-- Instagram Mock App Header -->
+                    <div class="flex justify-between items-center px-1 border-b border-gray-900 pb-2">
+                        <span class="font-bold tracking-tight text-sm font-sans italic bg-gradient-to-r from-pink-500 via-purple-500 to-yellow-500 bg-clip-text text-transparent">Instagram</span>
+                        <div class="flex gap-3 text-xs text-gray-400">
+                            <i class="fa-regular fa-square-plus cursor-pointer hover:text-white"></i>
+                            <div class="relative">
+                                <i class="fa-regular fa-heart cursor-pointer hover:text-white" id="notif-heart"></i>
+                                <span class="absolute -top-1.5 -right-1.5 bg-red-500 text-white font-mono font-bold text-[8px] rounded-full w-3.5 h-3.5 flex items-center justify-center" id="notif-count">3</span>
+                            </div>
+                            <i class="fa-regular fa-paper-plane cursor-pointer hover:text-white"></i>
+                        </div>
+                    </div>
+
+                    <!-- App Feed / Reels Body (Scrollable) -->
+                    <div class="flex-grow overflow-y-auto py-2 space-y-3" id="phone-body">
+                        
+                        <!-- Mini Profile Info -->
+                        <div class="flex items-center justify-between px-1">
+                            <div class="flex items-center gap-2">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600 p-[2px]">
+                                    <div class="w-full h-full bg-gray-950 rounded-full flex items-center justify-center overflow-hidden">
+                                        <!-- Avatar character emoji -->
+                                        <span class="text-lg">🧑‍🎓</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h5 class="text-xs font-bold" id="phone-profile-name">@highschool_study.tw</h5>
+                                    <p class="text-[9px] text-gray-400">高中創作日常 / 特殊選才歷程</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mini Stats Bar -->
+                        <div class="grid grid-cols-3 text-center border-y border-gray-900 py-1.5 text-[10px]">
+                            <div>
+                                <div class="font-bold font-mono" id="phone-posts-count">12</div>
+                                <span class="text-[9px] text-gray-500">貼文</span>
+                            </div>
+                            <div>
+                                <div class="font-bold font-mono text-pink-500" id="phone-followers-count">1,240</div>
+                                <span class="text-[9px] text-gray-500">粉絲</span>
+                            </div>
+                            <div>
+                                <div class="font-bold font-mono" id="phone-avg-views">4.2K</div>
+                                <span class="text-[9px] text-gray-500">影片觀看</span>
+                            </div>
+                        </div>
+
+                        <!-- Current Main Video Post (Simulated Card) -->
+                        <div class="bg-gray-900 rounded-xl border border-gray-800 overflow-hidden" id="feed-post-card">
+                            <div class="p-2 flex items-center justify-between text-[10px]">
+                                <span class="font-bold text-gray-300">最新發布 Reels 狀態</span>
+                                <span id="post-time" class="text-gray-500">1 小時前</span>
+                            </div>
+                            <!-- Simulated Video Canvas Placeholder -->
+                            <div class="relative aspect-video bg-gradient-to-br from-indigo-950 via-purple-900 to-pink-950 flex flex-col justify-center items-center text-center p-3">
+                                <i class="fa-solid fa-circle-play text-2xl text-white/70 mb-1 animate-pulse"></i>
+                                <span class="text-[11px] text-white font-medium drop-shadow" id="post-title">日常：我的學習歷程寫了什麼？</span>
+                                <div class="absolute bottom-2 left-2 flex gap-1.5 text-[10px] bg-black/40 px-2 py-0.5 rounded-full text-white">
+                                    <i class="fa-solid fa-eye text-[8px] self-center"></i> <span id="post-views" class="font-mono">820 次播放</span>
+                                </div>
+                            </div>
+                            <div class="p-2 flex justify-between text-xs text-gray-400 border-t border-gray-850">
+                                <span class="flex items-center gap-1 text-red-500"><i class="fa-solid fa-heart"></i> <span id="post-likes" class="font-mono text-[10px] text-gray-300">105</span></span>
+                                <span class="flex items-center gap-1"><i class="fa-solid fa-comment"></i> <span id="post-comments-count" class="font-mono text-[10px]">24</span></span>
+                                <span class="flex items-center gap-1"><i class="fa-solid fa-share"></i> <span id="post-shares" class="font-mono text-[10px]">8</span></span>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Comments Section -->
+                        <div class="space-y-1.5">
+                            <div class="text-[10px] font-bold text-gray-400 px-1 flex justify-between">
+                                <span>最新留言</span>
+                                <span class="text-pink-400 text-[8px] animate-pulse">即時更新</span>
+                            </div>
+                            <div id="comments-box" class="space-y-1.5 max-h-36 overflow-y-auto pr-1">
+                                <!-- Dynamic comments populated here -->
+                                <div class="bg-gray-900/50 p-2 rounded-lg text-[10px] border border-gray-850">
+                                    <span class="font-bold text-gray-300">@taiwan_study_01:</span>
+                                    <span class="text-gray-400 ml-1">超實用的分享！加油～我也在準備特殊選才！</span>
+                                </div>
+                                <div class="bg-gray-900/50 p-2 rounded-lg text-[10px] border border-gray-850">
+                                    <span class="font-bold text-gray-300">@hater_9921:</span>
+                                    <span class="text-red-400 ml-1">學歷不怎麼樣，還一直拍片，不覺得很浪費時間嗎？</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Addictive Pull-to-Refresh Button -->
+                    <div class="pt-2 border-t border-gray-900 flex flex-col items-center">
+                        <button onclick="triggerAnxiousRefresh()" class="w-full py-2.5 bg-gradient-to-r from-red-600 via-pink-600 to-purple-600 hover:brightness-110 active:scale-95 text-white text-xs font-bold rounded-xl shadow-lg transition flex items-center justify-center gap-1.5 pulse-effect" id="btn-refresh-phone">
+                            <i class="fa-solid fa-rotate text-[10px] animate-spin-slow"></i> 
+                            <span>瘋狂刷新數據 (<span id="refresh-cost">-1</span>能量)</span>
+                        </button>
+                        <span class="text-[8px] text-gray-500 mt-1">「明知沒有意義，卻依然忍不住查看流量」</span>
+                    </div>
+
+                </div>
+            </div>
+            
+            <!-- Anxiety Quote Box -->
+            <div class="glass-panel p-3.5 rounded-2xl border border-gray-800 text-xs">
+                <div class="flex items-center gap-2 mb-1.5 text-pink-400 font-bold">
+                    <i class="fa-solid fa-quote-left"></i>
+                    <span>真實心聲・捏我鴨（高中生創作者）</span>
+                </div>
+                <p class="text-gray-300 italic leading-relaxed text-[11px]">
+                    「我經常反覆查看按讚數與留言，在流量數據與外貌期待之間產生極大的焦慮。如果嘔心瀝血拍的影片很少人看，就很容易懷疑自己。」
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass-panel mt-6 border-t border-gray-800 py-4 px-4 text-center text-xs text-gray-500">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-3">
+            <p>本工具基於國立政治大學《大學報》校園教育專題特選報導所設計，版權與原始內容歸《大學報》所有。</p>
+            <div class="flex gap-4">
+                <a href="https://unews.nccu.edu.tw/unews/university-education-special/" target="_blank" class="hover:text-pink-400 transition underline flex items-center gap-1">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> 閱讀原始報導之一
+                </a>
+                <a href="https://unews.nccu.edu.tw/unews/ig-influencer-socialmedia" target="_blank" class="hover:text-pink-400 transition underline flex items-center gap-1">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> 閱讀原始報導之二
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL: Background Info -->
+    <div id="info-modal" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 hidden backdrop-blur-sm">
+        <div class="glass-panel max-w-lg w-full rounded-2xl p-6 border border-gray-700 relative flex flex-col max-h-[85vh]">
+            <button onclick="closeInfoModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-xl font-bold bg-gradient-to-r from-pink-400 to-purple-400 bg-clip-text text-transparent mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-newspaper text-sm"></i> 大學報專題導讀與引言
+            </h3>
+            <div class="overflow-y-auto space-y-4 pr-1 text-sm text-gray-300 leading-relaxed text-left flex-grow">
+                <p>
+                    <strong>「這是一堂名為內容創作的課，還是另一座分數與流量的牢籠？」</strong>
+                </p>
+                <p>
+                    教育部近年積極推行「特殊選才」與「學習歷程檔案」，旨在鼓勵高中生進行課外自主探索。有些高中生選擇透過經營 **Instagram、YouTube 或 Shorts/Reels** 來展現特長，建立自己的「網路社群品牌」作為獨特的作品集。
+                </p>
+                <p>
+                    然而，與傳統的紙筆測驗或靜態報告不同，**「社群媒體」自帶演算法機制與極致量化的數據反饋**。每一支 Reels 的播放次數、每一個愛心、每一則留言，都是赤裸裸的同儕審查與公開評估。
+                </p>
+                <div class="p-3 bg-gray-900 rounded-xl border border-gray-800 space-y-2">
+                    <p class="text-xs font-semibold text-pink-400">🚨 報導核心觀察點：</p>
+                    <ul class="text-xs list-disc pl-4 space-y-1.5 text-gray-400">
+                        <li><strong>時間擠壓：</strong> 「為了填補投入社群的時間缺口，只能壓縮用於課業的讀書時間。」—黃河豚</li>
+                        <li><strong>數據焦慮：</strong> 被流量綁架情緒，不斷更新重整查看後續流量。</li>
+                        <li><strong>網路高度流動：</strong> 中央研究院社會學研究所吳齊殷研究員指出：「粉絲與創作者的關係高度流動，不關注你了，你一無所有。這是極大的心理威脅。」</li>
+                    </ul>
+                </div>
+                <p>
+                    <strong>體驗目標：</strong> 
+                    您將在 30 天內（每週一週結算）盡量存活。維持粉絲在安全線（最後需達5000，否則升學失格），學業高於40分，且精神不崩潰（能量大於0）。
+                </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-gray-800 flex justify-end">
+                <button onclick="closeInfoModal()" class="px-5 py-2 bg-gradient-to-r from-pink-600 to-purple-600 rounded-lg text-xs font-bold text-white shadow-lg shadow-pink-600/20">
+                    我明白了，開始體驗
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Game Over / Game Won / End-of-week Result -->
+    <div id="result-modal" class="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4 hidden backdrop-blur-md">
+        <div class="glass-panel max-w-md w-full rounded-2xl p-6 border border-gray-700 text-center space-y-5">
+            <div id="result-icon-container" class="w-16 h-16 mx-auto rounded-full flex items-center justify-center text-3xl">
+                <!-- Filled dynamically -->
+            </div>
+            <div class="space-y-2">
+                <h3 class="text-xl font-bold" id="result-title">結算標題</h3>
+                <p class="text-xs text-gray-400" id="result-subtitle">副標題說明</p>
+            </div>
+
+            <!-- Stats Recap Box -->
+            <div class="bg-gray-950 p-4 rounded-xl border border-gray-900 text-left grid grid-cols-3 gap-2 font-mono">
+                <div class="text-center">
+                    <span class="text-[10px] text-gray-500 block">最終粉絲</span>
+                    <span class="text-base font-bold text-pink-400" id="recap-followers">0</span>
+                </div>
+                <div class="text-center border-x border-gray-900">
+                    <span class="text-[10px] text-gray-500 block">最終成績</span>
+                    <span class="text-base font-bold text-blue-400" id="recap-grades">0</span>
+                </div>
+                <div class="text-center">
+                    <span class="text-[10px] text-gray-500 block">精神狀態</span>
+                    <span class="text-base font-bold text-green-400" id="recap-energy">0%</span>
+                </div>
+            </div>
+
+            <!-- Result Description Text -->
+            <p class="text-xs text-gray-300 leading-relaxed text-left" id="result-desc">
+                詳細劇情描述...
+            </p>
+
+            <div class="pt-2 flex flex-col gap-2">
+                <button id="btn-result-action" onclick="closeResultModal()" class="w-full py-3 bg-gradient-to-r from-pink-600 to-purple-600 hover:brightness-110 text-white text-xs font-bold rounded-xl shadow-lg shadow-pink-500/20">
+                    繼續下一步
+                </button>
+                <button onclick="resetGame(); closeResultModal();" class="text-xs text-gray-400 hover:text-white underline">
+                    重頭再來
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Area -->
+    <script>
+        // Game State Variables
+        let daysLeft = 30;
+        let followers = 1240;
+        let academicGrade = 72;
+        let mentalEnergy = 85;
+        let todayHoursLeft = 16;
+        let activeRefreshCount = 0; // tracking compulsive refreshes today
+        let viralPostStatus = {
+            title: "日常：我的學習歷程寫了什麼？",
+            views: 4200,
+            likes: 120,
+            comments: 24,
+            shares: 12
+        };
+
+        // Static Data Pool for Simulated Reality
+        const toxicComments = [
+            { user: "@hater_9921", text: "學歷不怎麼樣，還一直拍片，想當網紅想瘋了？" },
+            { user: "@scotty_lin", text: "長相好普，講話還有贅字，這樣也能破萬觀看？" },
+            { user: "@anonymity_high", text: "她就是想靠這個特選洗上頂大啦，沒實力真可悲" },
+            { user: "@unhappy_stud", text: "濾鏡開太大了吧，現實中的她皮膚超差" },
+            { user: "@jason_wang", text: "整天只會發讀書美圖，笑死，看你最後能考幾分" },
+            { user: "@curious_cat", text: "內容超水，都在講一些常識，這樣也能做自媒體？" }
+        ];
+
+        const positiveComments = [
+            { user: "@study_with_me", text: "排版超美！謝謝你的筆記分享，拯救了我的歷史！" },
+            { user: "@fighting_100", text: "看到你這麼努力兼顧兩邊，我也被激勵到了～" },
+            { user: "@learn_today", text: "特殊選才真的超難熬，你的影片讓我感覺不孤單！" },
+            { user: "@charlene.tw", text: "好好奇你的修圖濾鏡是用哪款！超有美感！" },
+            { user: "@nccu_dreamer", text: "學長加油！期待看到你特選上榜的消息！" },
+            { user: "@heart_giver", text: "你的 Reels 重複看了好幾遍，節奏好棒！" }
+        ];
+
+        const randomEventsPool = [
+            {
+                title: "⚠️ 業配互惠敲門：血汗勞工？",
+                desc: "知名美妝/筆記本品牌邀請你進行『互惠』合作（只送產品，不給稿費）。「大學報報導：KOC（關鍵意見消費者）通常只能接受互惠爭取曝光，但所有租棚、拍照時間成本都要自付，根本是血汗勞工。」",
+                choices: [
+                    {
+                        text: "接受（消耗5小時，粉絲+150，成績-5，能量-15）",
+                        effect: () => {
+                            adjustStats(150, -5, -15);
+                            addLog("[合作] 你接受了互惠業配。熬夜拍照讓你極度疲憊，但獲得了些許粉絲曝光！");
+                        }
+                    },
+                    {
+                        text: "拒絕（不消耗時間，能量+5）",
+                        effect: () => {
+                            adjustStats(0, 0, 5);
+                            addLog("[合作] 你拒絕了免費做白工。你保留了珍貴的休息時間。");
+                        }
+                    }
+                ]
+            },
+            {
+                title: "🔥 Reels 觸及暴走！",
+                desc: "你前幾天跟風拍的搞笑舞蹈短片意外被演算法選中，播放量瘋狂往上竄！「大學報報導：Reels上顯示的觀看次數，無形中在高度競爭中化為焦慮。」",
+                choices: [
+                    {
+                        text: "爽啦！瘋狂回留言乘勝追擊（消耗3小時，粉絲+500，能量-20）",
+                        effect: () => {
+                            adjustStats(500, 0, -20);
+                            addLog("[暴增] 影片暴紅！你瘋狂回覆，雖然吸了大量粉絲，但也看到了很多酸言酸語，精神衰弱。");
+                            triggerViralPost(true);
+                        }
+                    },
+                    {
+                        text: "冷靜看待，繼續去讀書（消耗2小時，成績+10，粉絲+100，能量+5）",
+                        effect: () => {
+                            adjustStats(100, 10, 5);
+                            addLog("[安定] 你選擇克制住對流量的渴望。專注於現實，成績有所進步。");
+                            triggerViralPost(false);
+                        }
+                    }
+                ]
+            },
+            {
+                title: "💔 酸民集中攻擊外貌與身材",
+                desc: "有一條熱門評論轉發了你的截圖，嘲笑你的長相不配做網紅，底下引來數十個跟風辱罵。「大學報報導：捏我鴨坦言在流量數據與外貌期待之間產生焦慮。」你感到強烈的恐慌。",
+                choices: [
+                    {
+                        text: "忍不住逐字回擊（消耗4小時，成績-5，能量-30）",
+                        effect: () => {
+                            adjustStats(0, -5, -30);
+                            addLog("[崩潰] 你與酸民激烈對罵，整晚徹夜未眠、胃痛不已。成績與精神雙雙受創。");
+                        }
+                    },
+                    {
+                        text: "直接關機，去跟朋友聊天（消耗0小時，能量+15，粉絲-100）",
+                        effect: () => {
+                            adjustStats(-100, 0, 15);
+                            addLog("[逃避] 你選擇登出世界，情緒獲得平復，但由於沒有回應，粉絲流失了部分。");
+                        }
+                    }
+                ]
+            },
+            {
+                title: "📝 學習歷程交卷大限！",
+                desc: "學校輔導老師警告你，你的特殊選才上機/書審資料還缺一大塊，再不補上就要截止了。此時剛好也是你預定要上發新短影片的時間...",
+                choices: [
+                    {
+                        text: "暫停更新，熬夜寫學習歷程（消耗6小時，成績+20，粉絲-200，能量-15）",
+                        effect: () => {
+                            adjustStats(-200, 20, -15);
+                            addLog("[課業] 你花了大量時間製作書審。學業基礎穩固了，但因為斷更，粉絲怒退一波。");
+                        }
+                    },
+                    {
+                        text: "還是拍片重要，這才是我的人設！（消耗4小時，粉絲+400，成績-15，能量-10）",
+                        effect: () => {
+                            adjustStats(400, -15, -10);
+                            addLog("[自媒體] 你決定維持社群。粉絲大漲，但你的書審資料一塌糊塗...");
+                        }
+                    }
+                ]
+            }
+        ];
+
+        // On Window Load
+        window.onload = function() {
+            // Show guide modal first to establish emotional setup
+            showInfoModal();
+            updateUI();
+            addLog("[系統提示] 請謹慎分配每天的時間。點擊「手機上的刷新按鈕」會強迫獲取微弱多巴胺或焦慮，但會損耗心理能量。");
+        };
+
+        // Utility: Adjust Stats & Constrain
+        function adjustStats(followerDelta, gradeDelta, energyDelta) {
+            followers = Math.max(0, followers + followerDelta);
+            academicGrade = Math.max(0, Math.min(100, academicGrade + gradeDelta));
+            mentalEnergy = Math.max(0, Math.min(100, mentalEnergy + energyDelta));
+            updateUI();
+        }
+
+        // Add Log to Terminal
+        function addLog(text) {
+            const logBox = document.getElementById('event-log');
+            const now = new Date();
+            const timeStr = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}:${now.getSeconds().toString().padStart(2, '0')}`;
+            
+            const logItem = document.createElement('div');
+            logItem.className = 'py-1 border-b border-gray-900 last:border-0';
+            if (text.includes('[暴增]') || text.includes('[系統提示]')) {
+                logItem.className += ' text-pink-400';
+            } else if (text.includes('[崩潰]')) {
+                logItem.className += ' text-red-400';
+            } else if (text.includes('[課業]') || text.includes('[系統資訊]')) {
+                logItem.className += ' text-blue-400';
+            } else if (text.includes('[合作]')) {
+                logItem.className += ' text-yellow-400';
+            } else {
+                logItem.className += ' text-gray-300';
+            }
+            logItem.innerHTML = `<span class="text-gray-600">[${timeStr}]</span> ${text}`;
+            
+            logBox.appendChild(logItem);
+            logBox.scrollTop = logBox.scrollHeight;
+        }
+
+        // Update UI displays
+        function updateUI() {
+            // Stats Bars & Texts
+            document.getElementById('stat-days').innerText = `第 ${daysLeft} 天`;
+            document.getElementById('phone-day-tag').innerText = `Day ${daysLeft}`;
+            
+            document.getElementById('stat-followers').innerHTML = `${followers.toLocaleString()} <span class="text-[10px] text-gray-400">人</span>`;
+            document.getElementById('phone-followers-count').innerText = followers.toLocaleString();
+            
+            document.getElementById('stat-grades').innerHTML = `${academicGrade} / 100 <span class="text-[10px] text-gray-400">分</span>`;
+            document.getElementById('stat-energy').innerHTML = `${mentalEnergy} / 100 <span class="text-[10px] text-gray-400">%</span>`;
+
+            // Adjust Bar Widths
+            const followerPercentage = Math.min(100, (followers / 5000) * 100);
+            document.getElementById('bar-followers').style.width = `${followerPercentage}%`;
+            document.getElementById('bar-grades').style.width = `${academicGrade}%`;
+            document.getElementById('bar-energy').style.width = `${mentalEnergy}%`;
+
+            // Adjust colors of bars conditionally based on stress level
+            if (mentalEnergy < 30) {
+                document.getElementById('bar-energy').className = "bg-gradient-to-r from-red-600 to-red-400 h-full transition-all duration-500 animate-pulse";
+            } else {
+                document.getElementById('bar-energy').className = "bg-gradient-to-r from-green-500 to-emerald-500 h-full transition-all duration-500";
+            }
+
+            if (academicGrade < 45) {
+                document.getElementById('bar-grades').className = "bg-gradient-to-r from-orange-600 to-red-500 h-full transition-all duration-500";
+            } else {
+                document.getElementById('bar-grades').className = "bg-gradient-to-r from-blue-500 to-indigo-500 h-full transition-all duration-500";
+            }
+
+            // Simulated Phone Updates
+            document.getElementById('post-views').innerText = `${viralPostStatus.views.toLocaleString()} 次播放`;
+            document.getElementById('post-likes').innerText = viralPostStatus.likes.toLocaleString();
+            document.getElementById('post-comments-count').innerText = viralPostStatus.comments.toLocaleString();
+            document.getElementById('post-title').innerText = viralPostStatus.title;
+            document.getElementById('phone-avg-views').innerText = `${(followers * 3.4).toFixed(0)}次`;
+
+            // Time hours updates
+            document.getElementById('hours-left').innerText = `今日剩餘：${todayHoursLeft} 小時`;
+
+            // Auto-check for Game Over/Defeat
+            checkGameConditions();
+        }
+
+        // Set simulated post into viral state or normal
+        function triggerViralPost(isViral) {
+            if (isViral) {
+                viralPostStatus = {
+                    title: "🔥 挑戰 Reels! 高中生的24小時極限挑戰！",
+                    views: Math.floor(Math.random() * 50000) + 15000,
+                    likes: Math.floor(Math.random() * 3000) + 800,
+                    comments: Math.floor(Math.random() * 400) + 120,
+                    shares: Math.floor(Math.random() * 100) + 30
+                };
+                // Push viral notifications
+                document.getElementById('notif-count').innerText = "99+";
+                document.getElementById('notif-heart').className = "fa-solid fa-heart text-red-500 animate-bounce";
+            } else {
+                viralPostStatus = {
+                    title: "📖 靜態日常：今日讀書筆記排版分享",
+                    views: Math.floor(Math.random() * 3000) + 800,
+                    likes: Math.floor(Math.random() * 200) + 50,
+                    comments: Math.floor(Math.random() * 20) + 5,
+                    shares: Math.floor(Math.random() * 10) + 1
+                };
+                document.getElementById('notif-count').innerText = "3";
+                document.getElementById('notif-heart').className = "fa-regular fa-heart";
+            }
+            updateComments(isViral);
+            updateUI();
+        }
+
+        // Dynamically populate comments box on the simulated phone
+        function updateComments(hasHaters) {
+            const container = document.getElementById('comments-box');
+            container.innerHTML = ""; // clear
+            
+            // Pick random comments
+            const list = [];
+            const count = 4;
+            for(let i = 0; i < count; i++) {
+                if (hasHaters && Math.random() > 0.3) {
+                    list.push(toxicComments[Math.floor(Math.random() * toxicComments.length)]);
+                } else {
+                    list.push(positiveComments[Math.floor(Math.random() * positiveComments.length)]);
+                }
+            }
+
+            list.forEach(c => {
+                const commentDiv = document.createElement('div');
+                const isToxic = toxicComments.some(tc => tc.text === c.text);
+                commentDiv.className = `p-2 rounded-lg text-[10px] border ${isToxic ? 'bg-red-950/20 border-red-900/30 text-red-200' : 'bg-gray-900/50 border-gray-850'}`;
+                commentDiv.innerHTML = `<span class="font-bold text-gray-300">${c.user}:</span><span class="${isToxic ? 'text-red-300' : 'text-gray-400'} ml-1">${c.text}</span>`;
+                container.appendChild(commentDiv);
+            });
+        }
+
+        // The addictive compulsive Refresh action
+        function triggerAnxiousRefresh() {
+            // Cost of refresh increases with more clicking to simulate anxiety
+            if (mentalEnergy <= 1) {
+                addLog("[崩潰] 你連拿起手機重整的力氣都沒有了...");
+                return;
+            }
+
+            // Flash effect on mock phone
+            const phoneBody = document.getElementById('phone-body');
+            phoneBody.style.opacity = '0.3';
+            setTimeout(() => {
+                phoneBody.style.opacity = '1';
+            }, 150);
+
+            activeRefreshCount++;
+            
+            // Random output
+            const rand = Math.random();
+            let followerDelta = 0;
+            let energyDelta = -1; // always lose energy
+            let message = "";
+
+            if (rand > 0.85) {
+                // Extremely lucky dopamine rush
+                followerDelta = Math.floor(Math.random() * 50) + 20;
+                energyDelta = 2; // small dopamine burst (actually gain back or neutral)
+                message = `[刷新] 突然暴增了 ${followerDelta} 名粉絲！一陣多巴胺快感湧上心頭。`;
+                viralPostStatus.views += Math.floor(Math.random() * 500);
+                viralPostStatus.likes += Math.floor(Math.random() * 30);
+            } else if (rand > 0.5) {
+                // Neutral
+                message = `[刷新] 數據毫無變化。你感到一絲莫名的空虛。`;
+            } else if (rand > 0.2) {
+                // Slight decrease or no change, anxiety increases
+                energyDelta = -2;
+                message = `[刷新] 觀看數停留在原點。你開始焦慮是不是被系統限制流量（Shadowbanned）了？`;
+            } else {
+                // Read a negative comment
+                energyDelta = -4;
+                const badComment = toxicComments[Math.floor(Math.random() * toxicComments.length)];
+                message = `[刷新] 看到一條冷嘲熱諷的留言：「${badComment.text}」，你感覺呼吸困難。`;
+                // Add this toxic comment to the top of feed immediately
+                const container = document.getElementById('comments-box');
+                const commentDiv = document.createElement('div');
+                commentDiv.className = 'p-2 rounded-lg text-[10px] border bg-red-950/20 border-red-900/30 text-red-200';
+                commentDiv.innerHTML = `<span class="font-bold text-gray-300">${badComment.user}:</span><span class="text-red-300 ml-1">${badComment.text}</span>`;
+                container.insertBefore(commentDiv, container.firstChild);
+            }
+
+            adjustStats(followerDelta, 0, energyDelta);
+            addLog(message);
+        }
+
+        // Daily Action Execution
+        function executeAction(type) {
+            let cost = 0;
+            let followMod = 0;
+            let gradeMod = 0;
+            let energyMod = 0;
+            let detailLog = "";
+
+            switch(type) {
+                case 'study':
+                    cost = 4;
+                    gradeMod = 8;
+                    energyMod = -5;
+                    followMod = -20; // lack of content causes follower stagnation/decay
+                    detailLog = "[讀書] 你埋頭苦讀了 4 小時。腦筋有點累，但成績和書審基礎提升了。";
+                    break;
+                case 'shoot_trend':
+                    cost = 5;
+                    energyMod = -15;
+                    // Reels gamble
+                    const win = Math.random() > 0.4;
+                    if (win) {
+                        followMod = Math.floor(Math.random() * 400) + 150;
+                        detailLog = "[創作] 你跟風拍攝 Reels 成功蹭到流量！雖然很累但粉絲大漲！";
+                        triggerViralPost(true);
+                    } else {
+                        followMod = Math.floor(Math.random() * 50) + 10;
+                        energyMod = -20; // extra exhausting if failed
+                        detailLog = "[創作] 辛苦跳完舞卻沒人看，同儕私底下覺得你很尬。精神大受打擊。";
+                        triggerViralPost(false);
+                    }
+                    break;
+                case 'curate_aesthetic':
+                    cost = 6;
+                    followMod = Math.floor(Math.random() * 200) + 100;
+                    gradeMod = 2; // making pretty notes study-related
+                    energyMod = -10;
+                    detailLog = "[創作] 精心排版上傳讀書筆記，吸引了許多重視儀式感的國高中同儕。穩定成长。";
+                    break;
+                case 'reply_comments':
+                    cost = 3;
+                    followMod = Math.floor(Math.random() * 120) + 30;
+                    // Risk of mental damage
+                    const trigger = Math.random() > 0.5;
+                    if (trigger) {
+                        energyMod = -25;
+                        detailLog = "[對線] 你忍不住對酸民的質疑長篇大論回擊，結果對方更起勁地嘲諷你，你氣得全身發抖。";
+                    } else {
+                        energyMod = -10;
+                        detailLog = "[社群] 你親切地回覆粉絲的問題，提高了帳號的互動熱度與忠誠度。";
+                    }
+                    break;
+                case 'rest':
+                    cost = 8;
+                    energyMod = 35;
+                    followMod = -100; // decaying traffic
+                    detailLog = "[休息] 你決定什麼都不做。閉上眼睛隔絕世界。你的精神狀態大幅恢復，但社群熱度正在急速退燒。";
+                    break;
+            }
+
+            if (todayHoursLeft < cost) {
+                alertModal("時間不足", `今日剩餘時間為 ${todayHoursLeft} 小時，無法執行需要 ${cost} 小時的行動。你可以點擊「結束今天」進入下一天。`);
+                return;
+            }
+
+            todayHoursLeft -= cost;
+            adjustStats(followMod, gradeMod, energyMod);
+            addLog(detailLog);
+        }
+
+        // End of Day Loop
+        function endDay() {
+            daysLeft--;
+            todayHoursLeft = 16; // Reset daily hours
+            activeRefreshCount = 0;
+
+            // Apply daily passive decay
+            // High followers decay faster if you don't post.
+            const decay = Math.floor(followers * 0.04) + 15;
+            followers = Math.max(0, followers - decay);
+            
+            // Random daily events (25% chance)
+            const showEvent = Math.random() > 0.7 && daysLeft > 1;
+
+            if (daysLeft <= 0) {
+                triggerFinalEvaluation();
+                return;
+            }
+
+            if (showEvent) {
+                triggerRandomEvent();
+            } else {
+                addLog(`[日期更迭] 昨天的流量自然流失了 -${decay} 名粉絲。新的一天開始！`);
+                updateUI();
+            }
+        }
+
+        // Custom alert modal replacement
+        function alertModal(title, text) {
+            const modal = document.getElementById('result-modal');
+            const iconCont = document.getElementById('result-icon-container');
+            iconCont.className = "w-16 h-16 mx-auto rounded-full flex items-center justify-center text-3xl bg-yellow-950 text-yellow-400";
+            iconCont.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i>`;
+            
+            document.getElementById('result-title').innerText = title;
+            document.getElementById('result-subtitle').innerText = "需要注意的突發狀況";
+            document.getElementById('result-desc').innerText = text;
+
+            document.getElementById('recap-followers').innerText = followers.toLocaleString();
+            document.getElementById('recap-grades').innerText = academicGrade;
+            document.getElementById('recap-energy').innerText = `${mentalEnergy}%`;
+
+            const btn = document.getElementById('btn-result-action');
+            btn.innerText = "我知道了";
+            btn.onclick = function() {
+                modal.classList.add('hidden');
+            };
+
+            modal.classList.remove('hidden');
+        }
+
+        // Trigger random event popup
+        function triggerRandomEvent() {
+            const modal = document.getElementById('result-modal');
+            const event = randomEventsPool[Math.floor(Math.random() * randomEventsPool.length)];
+
+            const iconCont = document.getElementById('result-icon-container');
+            iconCont.className = "w-16 h-16 mx-auto rounded-full flex items-center justify-center text-3xl bg-purple-950 text-purple-400";
+            iconCont.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i>`;
+
+            document.getElementById('result-title').innerText = event.title;
+            document.getElementById('result-subtitle').innerText = "生活突發事件・面臨關鍵決策";
+            document.getElementById('result-desc').innerText = event.desc;
+
+            document.getElementById('recap-followers').innerText = followers.toLocaleString();
+            document.getElementById('recap-grades').innerText = academicGrade;
+            document.getElementById('recap-energy').innerText = `${mentalEnergy}%`;
+
+            // Create buttons for choices
+            const actionBtn = document.getElementById('btn-result-action');
+            actionBtn.innerText = event.choices[0].text;
+            actionBtn.onclick = function() {
+                event.choices[0].effect();
+                modal.classList.add('hidden');
+            };
+
+            // Extra Option
+            let secondBtn = document.getElementById('btn-secondary-choice');
+            if (!secondBtn) {
+                secondBtn = document.createElement('button');
+                secondBtn.id = 'btn-secondary-choice';
+                secondBtn.className = "w-full py-2 bg-gray-800 hover:bg-gray-700 text-xs font-bold text-gray-300 rounded-xl transition mt-2";
+                actionBtn.parentNode.insertBefore(secondBtn, actionBtn.nextSibling);
+            }
+            secondBtn.innerText = event.choices[1].text;
+            secondBtn.onclick = function() {
+                event.choices[1].effect();
+                modal.classList.add('hidden');
+                secondBtn.remove();
+            };
+
+            modal.classList.remove('hidden');
+        }
+
+        // Check if player fails immediately (Grades drop to 0 or Energy drops to 0)
+        function checkGameConditions() {
+            const modal = document.getElementById('result-modal');
+            let isGameOver = false;
+            let title = "";
+            let desc = "";
+            let iconHtml = "";
+            let bgClass = "";
+
+            if (mentalEnergy <= 0) {
+                isGameOver = true;
+                bgClass = "bg-red-950 text-red-400";
+                iconHtml = `<i class="fa-solid fa-heart-crack"></i>`;
+                title = "🚨 精神徹底崩潰 (Mental Burnout)";
+                desc = "【體驗失敗】\n你長期處於極端的流量焦慮中。今天在床上，你發現自己無法克制發抖的手，看著酸民的評論與停滯不前的觀看數，你徹底崩潰，將手機摔個粉碎。在父母與醫生的建議下，你無限期關閉社群，住進醫院修養。\n\n大學報觀點：「網路上可以關注的人太多，粉絲隨時流動離去。這種無形壓力若未獲適當調適，高中生很容易被數據綁架心靈，最終燃燒殆盡。」";
+            } else if (academicGrade < 40) {
+                isGameOver = true;
+                bgClass = "bg-orange-950 text-orange-400";
+                iconHtml = `<i class="fa-solid fa-ban"></i>`;
+                title = "🚨 家長介入：手機沒收、強行停更";
+                desc = "【體驗失敗】\n你的段考成績單下來了，分數滑落到不可思議的境地。憤怒的班導師約談家長，父母強行收走你的智慧型手機，並勒令你註銷 IG 帳號。\n\n大學報觀點：「高中生創作者的時間管理是一場嚴峻考驗。為了維繫演算法頻率，往往只能壓縮原本用於課業的讀書時間。失去現實中的生活主權，社群也無法長久。」";
+            }
+
+            if (isGameOver) {
+                const iconCont = document.getElementById('result-icon-container');
+                iconCont.className = `w-16 h-16 mx-auto rounded-full flex items-center justify-center text-3xl ${bgClass}`;
+                iconCont.innerHTML = iconHtml;
+
+                document.getElementById('result-title').innerText = title;
+                document.getElementById('result-subtitle').innerText = "生活失衡的沉痛代價";
+                document.getElementById('result-desc').innerText = desc;
+
+                document.getElementById('recap-followers').innerText = followers.toLocaleString();
+                document.getElementById('recap-grades').innerText = academicGrade;
+                document.getElementById('recap-energy').innerText = `${mentalEnergy}%`;
+
+                // Clean up secondary button if exists
+                const secondBtn = document.getElementById('btn-secondary-choice');
+                if (secondBtn) secondBtn.remove();
+
+                const btn = document.getElementById('btn-result-action');
+                btn.innerText = "重啟人生，再次挑戰";
+                btn.onclick = function() {
+                    resetGame();
+                    modal.classList.add('hidden');
+                };
+
+                modal.classList.remove('hidden');
+            }
+        }
+
+        // Final 30-Day Evaluation (Winning/Losing Paths)
+        function triggerFinalEvaluation() {
+            const modal = document.getElementById('result-modal');
+            const iconCont = document.getElementById('result-icon-container');
+            
+            // Clean secondary button
+            const secondBtn = document.getElementById('btn-secondary-choice');
+            if (secondBtn) secondBtn.remove();
+
+            document.getElementById('recap-followers').innerText = followers.toLocaleString();
+            document.getElementById('recap-grades').innerText = academicGrade;
+            document.getElementById('recap-energy').innerText = `${mentalEnergy}%`;
+
+            let title = "";
+            let desc = "";
+            let iconHtml = "";
+            let bgClass = "";
+
+            if (followers >= 5000 && academicGrade >= 70) {
+                // Perfect Path: Balanced Excellence
+                bgClass = "bg-green-950 text-green-400";
+                iconHtml = `<i class="fa-solid fa-award"></i>`;
+                title = "🎓 完美平衡！特殊選才金榜題名";
+                desc = "【超凡结局：升學成功！】\n你達成了難以想像的成就：既保留了足夠的粉絲流量（5,000+）作為自主學習與行銷專長的證明，又維持了基本學業成績。在傳播學系的特選口試中，你大方分享了自己面對演算法焦慮的體悟，教授大為激賞。\n\n大學報觀點：「當創作不再干擾生活節奏，經營社群的經歷便能轉化為成長的養分。這也是非典型升學管道希望看到的，具有高度抗壓與自主探索能力的特殊人才。」";
+            } else if (followers >= 5000 && academicGrade < 70) {
+                // High Clout, low grade
+                bgClass = "bg-yellow-950 text-yellow-400";
+                iconHtml = `<i class="fa-solid fa-square-share-nodes"></i>`;
+                title = "📱 流量爆發，但現實崩壞";
+                desc = "【備選结局：不穩定的自媒體之路】\n你成為了知名的高中生網紅，粉絲成功破萬。但是在特殊選才面試時，教授對你慘不忍睹的學業與基礎能力表達了深深的擔憂；你雖然有亮眼的作品，卻缺乏了大學學習所需的學科支撐。\n\n大學報觀點：「許多大學教授坦言，特選試辦時曾招收過度包裝、實際上無法適應大學學科的學生。現在的篩選方式已日益嚴苛。若一味追求流量而荒廢根本，將是極大的賭博。」";
+            } else {
+                // Stagnated clout, but passed exams
+                bgClass = "bg-indigo-950 text-indigo-400";
+                iconHtml = `<i class="fa-solid fa-school"></i>`;
+                title = "📝 社群夢碎，回歸傳統紙筆測驗";
+                desc = "【普通结局：歸於平凡的升學之路】\n你經營的帳號最終並未破圈，流量漸漸乾涸。但也因此，你能夠專心準備常規的考試。在特選失利後，你坦然地將重心移回紙筆。自媒體成了你青春歲月裡，一場無疾而終卻令人深刻的夢。\n\n大學報觀點：「網路上可以關注的人太多，粉絲不會永遠只關注一個人。認清虛擬與現實社會的不同，對年輕的創作者而言，反而是一種保護與解脫。」";
+            }
+
+            iconCont.className = `w-16 h-16 mx-auto rounded-full flex items-center justify-center text-3xl ${bgClass}`;
+            iconCont.innerHTML = iconHtml;
+
+            document.getElementById('result-title').innerText = title;
+            document.getElementById('result-subtitle').innerText = "30 天網紅生存終局結算";
+            document.getElementById('result-desc').innerText = desc;
+
+            const btn = document.getElementById('btn-result-action');
+            btn.innerText = "重新體驗";
+            btn.onclick = function() {
+                resetGame();
+                modal.classList.add('hidden');
+            };
+
+            modal.classList.remove('hidden');
+        }
+
+        // Reset the Simulator
+        function resetGame() {
+            daysLeft = 30;
+            followers = 1240;
+            academicGrade = 72;
+            mentalEnergy = 85;
+            todayHoursLeft = 16;
+            activeRefreshCount = 0;
+            viralPostStatus = {
+                title: "日常：我的學習歷程寫了什麼？",
+                views: 4200,
+                likes: 120,
+                comments: 24,
+                shares: 12
+            };
+
+            // Reset logs
+            const logBox = document.getElementById('event-log');
+            logBox.innerHTML = '<div class="text-gray-400">[系統資訊] 重新開始新人生。目前 Reels 觸及正常。你必須平衡學業、心理健康與流量。</div>';
+            
+            updateComments(false);
+            updateUI();
+        }
+
+        // Modals management
+        function showInfoModal() {
+            document.getElementById('info-modal').classList.remove('hidden');
+        }
+
+        function closeInfoModal() {
+            document.getElementById('info-modal').classList.add('hidden');
+        }
+
+        function closeResultModal() {
+            document.getElementById('result-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
